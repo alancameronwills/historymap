@@ -96,23 +96,24 @@
         </div>
     </div>
     <!-- Place info panel: Text and main picture or Google Streetview. Some places also have an audio file. -->
-    <div style="width:40vw;position:absolute;top:0;left:12em;pointer-events: none;">
+    <div id="infoPanel">
         <div id="textbox" class="descriptionbox"></div>
         <div id="audiodiv" class="avbox"></div>
         <div id="firstpic" style="display:none;border-radius:4px;"></div>
     </div>
+    <img id="mapLogo" style="display:none" onclick="window.open('https://maptiler.com', 'maptiler')"/>
     <!-- Experimental feature: Glen Johnson's blog appears for some entries -->
     <div id="blog"
-        style="display:none;background-color:rgb(230, 189, 136);position:absolute; top:50vh; bottom:0;width:760px;left:12em;">
-        <iframe seamless style="position:absolute;height:100%;width:100%;overflow:auto"></iframe>
+        style="display:none;">
+        <iframe seamless></iframe>
     </div>
     <!-- Additional pictures, shown in a slide show. -->
-    <div id="secondpic" style="display:none;position:absolute;bottom:0px;right:1px;max-width:40vw;z-index:201;"></div>
+    <div id="secondpic" style="display:none;"></div>
     <!-- Popups -->
     <div id="message"
-        style="display:none;position:absolute;top:30vh;left:40vw;width:450px;height:100px;background-color:white;padding:20px;">
+        style="display:none;">
     </div>
-    <div id="deleteDialog" class="dialog" style="text-align: left;" onClick="$(this).hide();">
+    <div id="deleteDialog" class="dialog" onClick="$(this).hide();">
         <div>
             <p>Delete this place completely and permanently from the map?</p>
             <span class="toolbutton" style="background-color:lightgreen">No, keep it</span> &nbsp;&nbsp;&nbsp;&nbsp;
@@ -134,7 +135,7 @@
             <li>Problems? Email alan@pantywylan.org</li>
         </ul>
         <p>Please add notes about the history of your house, so that we can build up an interesting map!</p>
-        <div style="position:absolute;top:0px;right:0px;padding:4px;margin:2px;background-color:red;color:white;">X
+        <div class="X">X
         </div>
     </div>
     <div id="census" class="help" onclick="$(this).hide('slide')">
@@ -149,7 +150,7 @@
             If you've found one of those cases, please email alan@pantywylan.org
         </p>
         <p>Click a person to find out where else they (or someone with their name and birth year) can be found.</p>
-        <div style="position:absolute;top:0px;right:0px;padding:4px;margin:2px;background-color:red;color:white;">X
+        <div class="X">X
         </div>
     </div>
     <div id="edit2ui" onclick="$(this).hide();closeEdit2()" onkeyup="event.stopPropagation()">

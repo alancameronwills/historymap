@@ -1,6 +1,9 @@
-:root{
+:root {
     --headergray: #404040;
+    --sidepanelwidth: 10rem;
+    --infopanelleft: 12rem;
 }
+
 body {
     margin: 0;
     padding: 0;
@@ -56,7 +59,7 @@ body {
 }
 
 #helpButton {
-     margin-top: 110px;
+    margin-top: 110px;
 }
 
 #theMap {
@@ -65,7 +68,7 @@ body {
     display: inline-block;
     position: absolute;
     top: 0;
-    left: 10rem;
+    left: var(--sidepanelwidth);
     right: 0px;
     bottom: 0px;
 }
@@ -84,16 +87,16 @@ body {
     position: fixed;
     top: 0;
     bottom: 0;
-    width: 10rem;
+    width: var(--sidepanelwidth);
     margin: 4px;
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
 }
 
 #houselist {
     background: aliceblue;
     overflow-y: auto;
-    width: 10rem;
+    width: var(--sidepanelwidth);
 }
 
 #houselist div:hover {
@@ -209,7 +212,7 @@ body {
 .help {
     display: none;
     position: fixed;
-    left: 12em;
+    left: var(--infopanelleft);
     right: 0px;
     bottom: 0px;
     max-height: 30vh;
@@ -217,6 +220,16 @@ body {
     color: white;
     padding: 10px;
     overflow-y: auto;
+}
+
+.X {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    padding: 4px;
+    margin: 2px;
+    background-color: red;
+    color: white;
 }
 
 .darklink {
@@ -324,4 +337,58 @@ th {
     top: 50%;
     left: 50%;
     margin: -25%;
+}
+
+#infoPanel {
+    width: 40vw;
+    position: absolute;
+    top: 0;
+    left: var(--infopanelleft);
+    pointer-events: none;
+}
+
+#mapLogo {
+    position: absolute;
+    bottom: 20px;
+    left: var(--infopanelleft);
+    max-height: 40px;
+    cursor:pointer;
+}
+
+#blog {
+    background-color: rgb(230, 189, 136);
+    position: absolute;
+    top: 50vh;
+    bottom: 0;
+    width: 760px;
+    left: var(--infopanelleft);
+
+    iframe {
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        overflow: auto;
+    }
+}
+
+#secondpic {
+    position: absolute;
+    bottom: 0px;
+    right: 1px;
+    max-width: 40vw;
+    z-index: 201;
+}
+
+#message {
+    position: absolute;
+    top: 30vh;
+    left: 40vw;
+    width: 450px;
+    height: 100px;
+    background-color: white;
+    padding: 20px;
+}
+
+#deleteDialog {
+    text-align: left;
 }
