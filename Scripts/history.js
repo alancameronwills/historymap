@@ -1,6 +1,6 @@
 // Common code for history map index.htm and edit.htm
 
-var azureWS = "https://moylgrove-history.azurewebsites.net/";
+var azureWS = window.location.origin + "/";
 var imgUrl = azureWS + "images/";
 var apiUrl = azureWS + "api/";
 var sourceUrl = azureWS + "h/";
