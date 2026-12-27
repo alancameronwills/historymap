@@ -193,11 +193,11 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 
     <!-- Loads map and utilities -->
-    <script src="Scripts/history.js"></script>
+    <script src="Scripts/history.js?v=7"></script>
     <script>
 
         // At server end, a proxy translates this to the blob container, which is set for public access.
-        var picUrl = "https://moylgrove-history.azurewebsites.net/bunnypic/";
+        var picUrl = `${azureWS}bunnypic/`;
 
         function onKeysArrived () {
             window.blobService = AzureStorage.createBlobService('moylgrovehistory', window.keys.Client_BlobService_K);
@@ -314,9 +314,8 @@
         // Only get ones that have been created or updated since the most recent we've seen so far.
         // First time, the latestDate is set to '1' which lets in all places.
         function getPlaces() {
-            $.get("https://moylgrove-history.azurewebsites.net/api/bunnies?latitude="
-                + window.here.latitude + "&longitude=" + window.here.longitude
-                + "&after=" + window.latestDate,
+            $.get(`${apiUrl}bunnies?latitude=${window.here.latitude}` 
+                + `&longitude=${window.here.longitude}&after=${window.latestDate}`,
                 function (data, status) { gotPlaces(data) });
         }
 
@@ -498,7 +497,7 @@
                 User: pin.author // keep original author even if current user has edited
             };
             // Server function name is bunnyup. Includes an authorization code:
-            var url = "https://moylgrove-history.azurewebsites.net/api/bunnyup?code=" + window.keys.Client_Bunnyup_FK;
+            var url = `${apiUrl}bunnyup?code=${window.keys.Client_Bunnyup_FK}`;
             /*$.ajax(url, {method:"PUT", data:s})
             .done(function(d, e, j){
                 var ix = window.laundryList.indexOf(pin);

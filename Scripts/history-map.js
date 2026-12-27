@@ -323,7 +323,7 @@ function showMainText(id, place) {
 }
 
 function getBlog(url) {
-    var geturl = url.replace("http://", "https://moylgrove-history.azurewebsites.net/api/fetch?code=" + window.keys.Client_Fetch_FK + "&src=");
+    var geturl = url.replace("http://", `${apiUrl}fetch?code=${window.keys.Client_Fetch_FK}&src=`);
     $("#blog").fadeIn().children("iframe").attr("src", geturl);
 }
 

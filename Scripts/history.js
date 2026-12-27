@@ -24,7 +24,7 @@ if (!onKeysArrived) { function onKeysArrived() { } }
 const k = ['5gJHMkN6f', 'Oy5OaQkRslNe884x', 'X2Hlb4kMGavab', 'HETYxT5nNsbvQm6A'];
 $(function () {
     $.ajax({
-        url: `https://moylgrove-history.azurewebsites.net/api/Keys?code=${k.join('')}==`,
+        url: `${apiUrl}Keys?code=${k.join('')}==`,
         type: 'GET',
         contentType: 'application/json',
         success: function (data, e, r) {
