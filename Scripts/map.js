@@ -591,6 +591,8 @@ class BingMap {
                     + '/{z}/{x}/{y}.jpg?key=' + window.keys.Client_MapTiler_K;
                 this.osLayer = new atlas.layer.TileLayer({ tileUrl: tileUrl, tileSize: 256 });
                 this.map.layers.add(this.osLayer);
+                mapLogo.src="img/nls.svg";
+                mapLogo.style.display="block";
             }
                 break;
             case 'maptiler': {
