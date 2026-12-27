@@ -599,7 +599,7 @@ class BingMap {
                     + '/256/{z}/{x}/{y}.png?key=' + window.keys.Client_MapTiler_K;
                 this.osLayer = new atlas.layer.TileLayer({ tileUrl: tileUrl, tileSize: 256 });
                 this.map.layers.add(this.osLayer);
-                mapLogo.src="maptiler.png";
+                mapLogo.src="img/maptiler.png";
                 mapLogo.style.display="block";
             }
                 break;
