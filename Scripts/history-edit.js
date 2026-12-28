@@ -116,7 +116,6 @@ function setPinLocation(lat, long) {
     var longString = (long || -4.747708).toFixed(6);
     $("#latlong").text("{0}, {1}".format(latString, longString));
     $("#googleLink")[0].href = "https://www.google.co.uk/maps/@{0},{1},400m/data=!3m1!1e3".format(latString, longString);
-    return window.map.mapCoords(latString + "," + longString);
 }
 
 
