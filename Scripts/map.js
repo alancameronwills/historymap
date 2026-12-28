@@ -338,7 +338,7 @@ class BingMap {
             menuString += "<br/>";
         }
         this.menuBox = new atlas.Popup({
-            closeButton: true, 
+            closeButton: true,
             fillColor: 'white',
             content: `<div class='contextMenu'>${menuString}</div>`,
             position: [0, 0]
@@ -574,7 +574,7 @@ class BingMap {
             this.osLayer = null;
         }
         let mapLogo = document.getElementById("mapLogo");
-        mapLogo.style.display= "none";
+        if (mapLogo) { mapLogo.style.display = "none"; }
         switch (this.mapStyles[v]?.provider) {
             case 'os': {
                 this.map.setStyle({ style: 'road' });
@@ -591,8 +591,10 @@ class BingMap {
                     + '/{z}/{x}/{y}.jpg?key=' + window.keys.Client_MapTiler_K;
                 this.osLayer = new atlas.layer.TileLayer({ tileUrl: tileUrl, tileSize: 256 });
                 this.map.layers.add(this.osLayer);
-                mapLogo.src="img/nls.svg";
-                mapLogo.style.display="block";
+                if (mapLogo) {
+                    mapLogo.src = "img/nls.svg";
+                    mapLogo.style.display = "block";
+                }
             }
                 break;
             case 'maptiler': {
@@ -601,8 +603,10 @@ class BingMap {
                     + '/256/{z}/{x}/{y}.png?key=' + window.keys.Client_MapTiler_K;
                 this.osLayer = new atlas.layer.TileLayer({ tileUrl: tileUrl, tileSize: 256 });
                 this.map.layers.add(this.osLayer);
-                mapLogo.src="img/maptiler.png";
-                mapLogo.style.display="block";
+                if (mapLogo) {
+                    mapLogo.src = "img/maptiler.png";
+                    mapLogo.style.display = "block";
+                }
             }
                 break;
             default:
