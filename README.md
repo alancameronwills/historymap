@@ -22,7 +22,7 @@ Walkabout app:
 
 Other files:
 * dump.htm - a page that shows all the content in one long page. Useful for local historians to print the whole thing off on paper and pore over it.
-* Auth.htm, sign*.htm - to do with identifying users. I think one of them is no longer used.
+* sign-in.htm - the sign-in popup opened by `signin()` in Scripts/history.js. It redirects to the host's `/.auth/login/<provider>` (App Service authentication) and then to signed-in.htm.
 * favicon*.* - the icon that shows in the tabs. Different browsers use different conventions.
 * Scripts/map.js  -- `GoogleMap`, `BingMap`, `Pin` classes wrapping the map provider SDKs
 * Scripts/azure* -- APIs for storage access
