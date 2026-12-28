@@ -55,7 +55,7 @@ function onMapLoaded() {
                 ShowPhoto1(t.Pic1);
                 SetSlides(t.Pic2 ? t.Pic2.split(";") : []);
                 window.oldHash = hash();
-                setPinLocation(window.place.location.latitude, window.place.location.longitude);
+                setUILocation(window.place);
             })
             .catch(function (err) {
                 window.alert("Sorry - problem getting the map data. Please tell alan@pantywylan.org\n" + err);
@@ -75,7 +75,7 @@ function onMapLoaded() {
             UpdateTrail: ""
         };
         createSinglePin(window.place);
-        setPinLocation(lat, long);
+        setUILocation(window.place);
         $("#text").html("");
         if (zoomed(lat, long)) $("#zoom")[0].checked = true;
         window.oldHash = hash();
@@ -102,6 +102,7 @@ function onCentreMarkerClick() {
 function onMovePlaceToMapCentre() {
     window.place.location = window.map.movePinToMapCenter();
     document.getElementById('centreMarkerMenu').style.display = 'none';
+    setUILocation(window.place);
 }
 
 // User clicked to put the map back on the place (maybe after panning it around and losing the place)
@@ -110,12 +111,12 @@ function onCentreMapOnPlace() {
     document.getElementById('centreMarkerMenu').style.display = 'none';
 }
 
-// Set the various places in the UI the lat & long appear. Return the Location.
-function setPinLocation(lat, long) {
-    var latString = (lat || 52.068287).toFixed(6);
-    var longString = (long || -4.747708).toFixed(6);
-    $("#latlong").text("{0}, {1}".format(latString, longString));
-    $("#googleLink")[0].href = "https://www.google.co.uk/maps/@{0},{1},400m/data=!3m1!1e3".format(latString, longString);
+// Set various places in the UI the lat & long appear.
+function setUILocation(place) {
+    var latString = place.location?.latitude?.toFixed(6) || "53.0";
+    var longString = place.location?.longitude?.toFixed(6) || "4.20";
+    $("#latlong").text(`${latString}, ${longString}`);
+    $("#googleLink")[0].href = `https://www.google.co.uk/maps/@${latString},${longString},400m/data=!3m1!1e3`;
 }
 
 
