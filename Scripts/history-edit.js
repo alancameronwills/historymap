@@ -17,7 +17,7 @@ function initMapCentre() {
     return lat && long ? "" + lat + "," + long : getCookie("mapCenter") || "52.068287,-4.747708";
 }
 
-function showChoiceOnUI (selector, choice) {
+function showChoiceOnUI(selector, choice) {
     $("#mapStyleButton").text(choice);
 }
 
@@ -55,6 +55,7 @@ function onMapLoaded() {
                 ShowPhoto1(t.Pic1);
                 SetSlides(t.Pic2 ? t.Pic2.split(";") : []);
                 window.oldHash = hash();
+                setPinLocation(window.place.location.latitude, window.place.location.longitude);
             })
             .catch(function (err) {
                 window.alert("Sorry - problem getting the map data. Please tell alan@pantywylan.org\n" + err);
@@ -74,6 +75,7 @@ function onMapLoaded() {
             UpdateTrail: ""
         };
         createSinglePin(window.place);
+        setPinLocation(lat, long);
         $("#text").html("");
         if (zoomed(lat, long)) $("#zoom")[0].checked = true;
         window.oldHash = hash();
